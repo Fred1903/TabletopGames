@@ -163,4 +163,58 @@ public class KiddsTest {
         assertEquals(1.0, state.getPlayerResults()[0].value, 0.001);
         assertEquals(-1.0, state.getPlayerResults()[1].value, 0.001);
     }
+
+
+    // ---------- sharedHolyLine ----------
+
+    private void put(int player, int pos) {
+        Token t = new Token("T");
+        t.setOwnerId(player);
+        state.board.get(pos).add(t);
+    }
+
+    @Test
+    public void sharedHolyLineCanLandOnTwoOpponentPieces() {
+        params.setParameterValue("can2PlayersShareHolyLine", true);
+        state.tokensToStart.clear(); 
+        // player 1 blocks sacred point 7 (goal of player 0) with 2 tokens 
+        put(1, 7); 
+        put(1, 7); 
+        assertEquals(0, state.getCurrentPlayer());
+        assertTrue(state.canPlace(7));// player 0 can still land there
+    }
+
+    @Test
+    public void sharedHolyLineNoCaptureOnSacredPoint() {
+        params.setParameterValue("can2PlayersShareHolyLine", true);
+        state.tokensToStart.clear();
+        put(0, 5);
+        put(1, 7); //player 1 piece on sacred point 7
+        new PenteMoveAction(5, 7).execute(state);
+        assertEquals(1, state.getPiecesAt(7, 0));
+        assertEquals(1, state.getPiecesAt(7, 1)); // not captured
+        assertEquals(0, state.blotCount[0]);
+    }
+
+    @Test
+    public void sharedHolyLineCaptureStillWorksOnNormalPoint() {
+        params.setParameterValue("can2PlayersShareHolyLine", true);
+        state.tokensToStart.clear();
+        put(0, 5);
+        put(1, 6); // lone player 1 piece on a normal point
+        new PenteMoveAction(5, 6).execute(state);
+        assertEquals(1, state.getPiecesAt(6, 0));
+        assertEquals(0, state.getPiecesAt(6, 1));   // captured
+        assertEquals(1, state.blotCount[0]);
+    }
+
+    @Test
+    public void withoutSharedHolyLineTwoOpponentPiecesBlock() {
+        // control test: normal Kidd (sharedHolyLine = false) still blocks
+        state.tokensToStart.clear();
+        put(1, 7); put(1, 7);
+        assertFalse(state.canPlace(7));
+    }
+
+
 }

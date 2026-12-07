@@ -15,6 +15,7 @@ public class PenteParameters extends TunableParameters<PenteParameters> {
     public boolean mustMoveFromSacredLine = true;
     public boolean onePieceLimitOffSacredLine = true;
     public boolean canMovePiecesBackOnToBoardAfterRemoval = true;
+    public boolean can2PlayersShareHolyLine = false;
     public boolean blotRuleActive = false;
     public boolean slideToMiddleOnSacredLine = false;
     // Kidds variant is then to have startOffBoard=true, blotRuleActive = true, onePieceLimitOffSacredLine = false, mustMoveFromSacredLine = true, slideToMiddleOnSacredLine = false
@@ -34,6 +35,7 @@ public class PenteParameters extends TunableParameters<PenteParameters> {
         addTunableParameter("slideToMiddleOnSacredLine", false, List.of(false, true));
         addTunableParameter("canMovePiecesBackOnToBoardAfterRemoval", true, List.of(false, true));
         // TODO: Another one to add is whether two players can share the Holy Line (this is assumed to be the case if blotRuleActive=false currently; in line with Schaedler
+        addTunableParameter("can2PlayersShareHolyLine", false, List.of(false,true));
         maxRounds = 500;
     }
 
@@ -58,6 +60,7 @@ public class PenteParameters extends TunableParameters<PenteParameters> {
         slideToMiddleOnSacredLine = (boolean) getParameterValue("slideToMiddleOnSacredLine");
         onePieceLimitOffSacredLine = (boolean) getParameterValue("onePieceLimitOffSacredLine");
         canMovePiecesBackOnToBoardAfterRemoval = (boolean) getParameterValue("canMovePiecesBackOnToBoardAfterRemoval");
+        can2PlayersShareHolyLine = (boolean) getParameterValue("can2PlayersShareHolyLine");
     }
 
     @Override

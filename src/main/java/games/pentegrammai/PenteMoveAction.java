@@ -41,7 +41,9 @@ public class PenteMoveAction extends AbstractAction {
             state.board.get(from).remove(tokenToMove);
 
         // Now check for blot
-        if (state.getParams().blotRuleActive) {
+        //if 2 players can share the holy line, no capture is possible on it
+        if (state.getParams().blotRuleActive && !(state.getParams().can2PlayersShareHolyLine && state.isSacred(to))){
+        //if (state.getParams().blotRuleActive) {
             // In Kidd's variant, we can capture if the target is occupied by exactly one of the opponent's pieces
             if (state.getPiecesAt(to, 1 - playerId) == 1) {
                 if (state.getPiecesAt(to, playerId) != 0) {

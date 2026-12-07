@@ -1,0 +1,8 @@
+{
+	"startOffBoard" : true,
+	"blotRuleActive" : true,
+	"onePieceLimitOffSacredLine" : false,
+	"mustMoveFromSacredLine" : true,
+	"slideToMiddleOnSacredLine" : false,
+	"can2PlayersShareHolyLine" : true
+}

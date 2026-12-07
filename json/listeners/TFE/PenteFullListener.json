@@ -1,0 +1,23 @@
+{
+  "class": "evaluation.listeners.MetricsGameListener",
+  "args": [
+    {"enum" : "evaluation.metrics.IDataLogger$ReportDestination", "value" : "ToFile"},
+    [ 
+        {"enum" : "evaluation.metrics.IDataLogger$ReportType", "value" : "RawDataPerEvent"} 
+    ],
+    [
+      {"class": "evaluation.metrics.GameMetrics$FinalScore" },
+      {"class": "evaluation.metrics.GameMetrics$OrdinalPosition" },
+      {"class": "evaluation.metrics.GameMetrics$PlayerType" },
+      {"class": "evaluation.metrics.GameMetrics$ActionsReduced" },
+      {"class": "evaluation.metrics.DramaMetrics$StateEstimate",
+       "args": [ "PenteGrammai", true,
+         { "class" : "players.mcts.MCTSParams",
+           "budgetType" : "BUDGET_TIME", "budget" : 64,
+           "rolloutLength" : 2, "maxTreeDepth" : 1,
+           "rolloutType" : "MAST", "MAST" : "Both", "MASTGamma" : 0.2,
+           "opponentTreePolicy" : "SelfOnly",
+           "heuristic" : { "class" : "players.heuristics.LeaderHeuristic" } } ] }
+    ]
+  ]
+}

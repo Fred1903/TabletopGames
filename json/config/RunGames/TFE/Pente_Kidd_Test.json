@@ -1,0 +1,14 @@
+{
+	"game" : "PenteGrammai",
+	"nPlayers" : 2,
+	"playerDirectory" : "json/players/gameSpecific/PenteGrammai/Pente_Vanilla.json",
+	"gameParams" : "data/pentegrammai/Pente_Kidd.json",
+	"mode" : "random",
+	"matchups" : 20,
+	"distinctRandomSeeds" : 0,
+	"budget" : 32,
+	"seed" : 42,
+	"verbose" : true,
+	"listener" : "json/listeners/TFE/PenteFullListener.json",
+	"destDir" : "metrics/out/TFE/Kidd_Test"
+}

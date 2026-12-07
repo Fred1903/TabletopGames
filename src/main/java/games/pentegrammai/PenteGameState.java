@@ -163,6 +163,9 @@ public class PenteGameState extends AbstractGameState {
         int otherPlayersPieces = getPiecesAt(pos, 1 - getCurrentPlayer());
         int ownPieces = getPiecesAt(pos, getCurrentPlayer());
         if (getParams().blotRuleActive) { // Currently the BlotRule also means that we cannot have multiple players on the Sacred Line
+            if(getParams().can2PlayersShareHolyLine && isSacred(pos)){//here we can have multiple players on the sacred line 
+                return true;
+            }
             if (getParams().onePieceLimitOffSacredLine) {
                 // we do not care who is there, as long as there is not more than 1
                 return (otherPlayersPieces + ownPieces) < 2;
